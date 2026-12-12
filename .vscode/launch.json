@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Flask: Task Tracker",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "flask",
+      "args": ["--app", "app:create_app", "run", "--no-reload", "--no-debugger"],
+      "env": {"FLASK_DEBUG": "1"},
+      "jinja": true,
+      "justMyCode": true
+    }
+  ]
+}

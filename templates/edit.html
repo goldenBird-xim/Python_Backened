@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Edit task{% endblock %}
+{% block content %}
+<section class="auth-card edit-card">
+  <a class="back" href="{{ url_for('tasks.index') }}">← Back to tasks</a>
+  <p class="eyebrow">Update task</p>
+  <h1>Edit task</h1>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="title">Title</label>
+    <input id="title" name="title" maxlength="100" value="{{ request.form.get('title', task['title']) }}" required>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" maxlength="1000" rows="4">{{ request.form.get('description', task['description']) }}</textarea>
+    <label class="check"><input type="checkbox" name="is_done" {% if request.form.get('is_done') == 'on' or (request.method == 'GET' and task['is_done']) %}checked{% endif %}> Mark as done</label>
+    <button class="primary full" type="submit">Save changes</button>
+  </form>
+</section>
+{% endblock %}

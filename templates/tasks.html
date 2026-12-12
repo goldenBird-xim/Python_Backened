@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}My tasks{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">Your workspace</p>
+    <h1>My tasks</h1>
+    <p class="muted">A simple place to track what needs doing.</p>
+  </div>
+  <span class="count">{{ tasks|length }} task{{ '' if tasks|length == 1 else 's' }}</span>
+</div>
+<section class="card">
+  <h2>Add a task</h2>
+  <form action="{{ url_for('tasks.create') }}" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="title">Title</label>
+    <input id="title" name="title" maxlength="100" placeholder="e.g. Prepare for my interview" required>
+    <label for="description">Description <span class="muted">(optional)</span></label>
+    <textarea id="description" name="description" maxlength="1000" rows="3" placeholder="Add details..."></textarea>
+    <button class="primary" type="submit">Add task</button>
+  </form>
+</section>
+<section class="task-section" aria-label="Task list">
+  {% if tasks %}
+    {% for task in tasks %}
+      <article class="task-card {% if task['is_done'] %}done{% endif %}">
+        <div class="task-content">
+          <div class="task-top"><h2>{{ task['title'] }}</h2><span class="badge">{{ 'Done' if task['is_done'] else 'To do' }}</span></div>
+          {% if task['description'] %}<p>{{ task['description'] }}</p>{% endif %}
+          <small>Created {{ task['created_at'] }}</small>
+        </div>
+        <div class="actions">
+          <a class="secondary" href="{{ url_for('tasks.edit', task_id=task['id']) }}">Edit</a>
+          <form action="{{ url_for('tasks.delete', task_id=task['id']) }}" method="post" onsubmit="return confirm('Delete this task?');">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="danger" type="submit">Delete</button>
+          </form>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="empty"><h2>No tasks yet</h2><p>Add your first task above to see it here.</p></div>
+  {% endif %}
+</section>
+{% endblock %}
